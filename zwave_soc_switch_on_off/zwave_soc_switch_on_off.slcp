@@ -1,0 +1,309 @@
+# Silicon Labs Project Configuration Tools: slcp, v0, Component selection file.
+project_name: zwave_soc_switch_on_off
+label: zwave_soc_switch_on_off
+description: |
+  [RECOMMENDED STARTER PROJECT] The Z-Wave certified Switch On/Off application shows a switch implementation that turns on any device that is connected to power. Examples include lights, appliances, and so on.
+category: Z-Wave|Apps
+filter:
+- name: Device Type
+  value:
+  - SoC
+- name: Project Difficulty
+  value:
+  - Beginner
+- name: Wireless Technology
+  value:
+  - Z-Wave
+package: zwave_sample_app
+quality: production
+readme:
+- path: README.md
+source:
+- path: app.c
+- path: app_cli.c
+- path: app_btn_handler.c
+- path: app_cc_binary_switch_callbacks.c
+tag:
+- prebuilt_demo
+- hwfilter:!board:brd4205a
+- toolchain:gcc
+- hwfilter:device:device_supports_zwave
+include:
+- path: .
+  file_list:
+  - path: events.h
+sdk:
+  vendor: silabs
+  id: simplicity_sdk
+  version: 2025.12.3
+toolchain_settings: [
+  ]
+component:
+- package: simplicity_sdk
+  vendor: silabs
+  id: EFR32ZG23B020F512IM48
+- package: simplicity_sdk
+  vendor: silabs
+  id: ZW_MIGRATION_TO_7_19
+- package: simplicity_sdk
+  vendor: silabs
+  id: app_assert
+- package: simplicity_sdk
+  vendor: silabs
+  id: app_button_press
+- package: simplicity_sdk
+  vendor: silabs
+  id: brd4002a
+- package: simplicity_sdk
+  vendor: silabs
+  id: brd4210a
+- package: simplicity_sdk
+  vendor: silabs
+  id: brd8029a
+- package: simplicity_sdk
+  vendor: silabs
+  id: clock_manager
+- package: simplicity_sdk
+  vendor: silabs
+  id: device_init
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_letimer
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_msc
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_timer
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_wdog
+- package: simplicity_sdk
+  vendor: silabs
+  id: gpiointerrupt
+- package: simplicity_sdk
+  vendor: silabs
+  id: mpu
+- package: simplicity_sdk
+  instance:
+  - btn0
+  - btn1
+  vendor: silabs
+  id: simple_button
+- package: simplicity_sdk
+  instance:
+  - led0
+  - led1
+  vendor: silabs
+  id: simple_led
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_main
+- package: simplicity_sdk
+  vendor: silabs
+  id: zaf_soc
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_appshw
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_association
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_basic
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_binary_switch
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_common
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_deviceresetlocally
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_firmwareupdate
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_indicator
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_manufacturerspecific
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_multi_channel_control
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_powerlevel
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_supervision
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_version
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cc_zwaveplusinfo
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_cli_common
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_core
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_ota
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_role_type_always_on
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_true_status
+- package: simplicity_sdk
+  vendor: silabs
+  id: zw_zaf
+define:
+- name: APP_PROPERTIES_CONFIG_FILE
+  value: <application_properties_config.h>
+- name: FILE_ID_APPLICATIONDATA
+  value: '0x00000'
+config_file:
+- path: config/cc_config/SwitchOnOff.cc_config
+  directory: cc_config
+- path: config/sample_keys/sample_encrypt.key
+  directory: sample_keys
+- path: config/sample_keys/sample_sign.key
+  directory: sample_keys
+template_contribution:
+- name: cli_command
+  priority: 0
+  value:
+    name: toggle_led
+    handler: cli_toggle_led
+    help: Toggle the LED0
+- name: cli_command
+  priority: 0
+  value:
+    name: get_led_state
+    handler: cli_get_led_state
+    help: Get LED0 state from the expansion header
+- name: cli_command
+  priority: 0
+  value:
+    name: send_nif
+    handler: cli_send_nif
+    help: Send Node Information Frame
+provides:
+- name: zwave_sample_application
+- name: zwave_soc_switch_on_off
+configuration:
+- name: SHORT_BUTTON_PRESS_DURATION_MS
+  value: (400)
+- name: MEDIUM_BUTTON_PRESS_DURATION_MS
+  value: (1500)
+- name: ZAF_CONFIG_REQUEST_KEY_S0
+  value: '1'
+- name: ZAF_CONFIG_REQUEST_KEY_S2_UNAUTHENTICATED
+  value: '1'
+- name: ZAF_CONFIG_REQUEST_KEY_S2_AUTHENTICATED
+  value: '1'
+- name: ZAF_CONFIG_GENERIC_TYPE
+  value: GENERIC_TYPE_SWITCH_BINARY
+- name: ZAF_CONFIG_SPECIFIC_TYPE
+  value: SPECIFIC_TYPE_NOT_USED
+- name: ZAF_CONFIG_PRODUCT_ID
+  value: '2'
+- name: ZAF_CONFIG_USER_ICON_TYPE
+  value: ICON_TYPE_GENERIC_ON_OFF_POWER_SWITCH
+- name: ZAF_CONFIG_INSTALLER_ICON_TYPE
+  value: ICON_TYPE_GENERIC_ON_OFF_POWER_SWITCH
+- name: NVM3_DEFAULT_MAX_OBJECT_SIZE
+  value: '1900'
+- name: NVM3_DEFAULT_CACHE_SIZE
+  value: '100'
+- name: SL_BOARD_ENABLE_VCOM
+  value: '1'
+- name: configUSE_IDLE_HOOK
+  value: '1'
+- name: configTIMER_TASK_PRIORITY
+  value: '55'
+- condition:
+  - device_series_2
+  name: configMAX_SYSCALL_INTERRUPT_PRIORITY
+  value: '16'
+- condition:
+  - device_series_2
+  name: configKERNEL_INTERRUPT_PRIORITY
+  value: '112'
+- name: configTIMER_QUEUE_LENGTH
+  value: '8'
+- condition:
+  - device_series_2
+  - device_security_vault
+  name: SL_PSA_ITS_USER_MAX_FILES
+  value: '32'
+- condition:
+  - device_series_2
+  - device_security_vault
+  name: SL_PSA_KEY_USER_SLOT_COUNT
+  value: '14'
+- condition:
+  - device_series_2
+  name: SL_SLEEPTIMER_PERIPHERAL
+  value: SL_SLEEPTIMER_PERIPHERAL_BURTC
+- name: CC_ASSOCIATION_MAX_GROUPS_PER_ENDPOINT
+  value: '1'
+- name: CC_ASSOCIATION_AGI_MAX_NODES_IN_GROUP
+  value: '5'
+- name: SL_PSA_ITS_SUPPORT_V1_DRIVER
+  value: '1'
+- name: SL_PSA_ITS_SUPPORT_V2_DRIVER
+  value: '1'
+- name: SL_PSA_ITS_SUPPORT_V3_DRIVER
+  value: '1'
+- name: ZAF_APP_NAME
+  value: '"switch_on_off"'
+- name: SL_CLOCK_MANAGER_WDOG0CLK_SOURCE
+  value: CMU_WDOG0CLKCTRL_CLKSEL_LFRCO
+- unless:
+  - brd4204a
+  name: SL_CLOCK_MANAGER_EUSART0CLK_SOURCE
+  value: CMU_EUSART0CLKCTRL_CLKSEL_LFRCO
+- name: SL_IOSTREAM_USART_VCOM_CONVERT_BY_DEFAULT_LF_TO_CRLF
+  value: '1'
+- name: SL_IOSTREAM_USART_VCOM_RESTRICT_ENERGY_MODE_TO_ALLOW_RECEPTION
+  value: '0'
+- name: SL_IOSTREAM_EUSART_VCOM_CONVERT_BY_DEFAULT_LF_TO_CRLF
+  value: '1'
+- unless:
+  - brd4204a
+  name: SL_IOSTREAM_EUSART_VCOM_RESTRICT_ENERGY_MODE_TO_ALLOW_RECEPTION
+  value: '0'
+- name: SL_IOSTREAM_EUSART_INSTANCE_RESTRICT_ENERGY_MODE_TO_ALLOW_RECEPTION
+  value: '0'
+- name: SL_IOSTREAM_EUSART_VCOM_BAUDRATE
+  value: '9600'
+- unless:
+  - brd4204a
+  name: SL_IOSTREAM_EUSART_VCOM_ENABLE_HIGH_FREQUENCY
+  value: '0'
+- condition:
+  - brd4204a
+  name: SL_CLOCK_MANAGER_EUSART0CLK_SOURCE
+  value: CMU_EUSART0CLKCTRL_CLKSEL_EM01GRPCCLK
+- condition:
+  - brd4204a
+  name: SL_IOSTREAM_EUSART_VCOM_ENABLE_HIGH_FREQUENCY
+  value: '1'
+- condition:
+  - brd4204a
+  name: SL_IOSTREAM_EUSART_VCOM_RESTRICT_ENERGY_MODE_TO_ALLOW_RECEPTION
+  value: '1'
+ui_hints:
+  highlight:
+  - path: README.md
+    focus: true
+post_build:
+- path: zwave_soc_switch_on_off.slpb
+  profile: zwave_application
+

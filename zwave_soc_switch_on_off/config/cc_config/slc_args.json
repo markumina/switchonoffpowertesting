@@ -1,0 +1,6 @@
+{
+  "sdkRoot" : "/home/markumina/.silabs/slt/installs/conan/p/simpl35774a752829c/p/",
+  "apackRoot" : "/home/markumina/.silabs/slt/installs/conan/p/simpl35774a752829c/p/zwave_cc_configurator",
+  "partOpn" : "efr32zg23b020f512im48",
+  "boards" : "brd4210arevA01,brd4002arevA06,brd8029arevA00"
+}
